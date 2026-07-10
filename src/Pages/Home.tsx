@@ -1,8 +1,5 @@
-
 import HeroSection from '../components/HomePage/HeroSection'
 import ProductSection from '../components/HomePage/ProductSection'
-
-
 
 function Home() {
   return (

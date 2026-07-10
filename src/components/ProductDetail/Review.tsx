@@ -67,15 +67,15 @@ const Reviews = ({ reviews }) => {
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center gap-2">
-                  <div className="flex gap-0.5 rounded-full bg-yellow-50 px-3 py-1">
+                  <div className="mt-5 flex items-center gap-2">
+                  <div className="flex gap-0.5 rounded-full bg-warning/10 px-3 py-1">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
                         className={`h-4 w-4 ${
                           i < review.rating
-                            ? "fill-yellow-400 text-yellow-400"
-                            : "text-gray-300"
+                            ? "fill-warning text-warning"
+                            : "text-muted-foreground/40"
                         }`}
                       />
                     ))}

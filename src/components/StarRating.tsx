@@ -11,10 +11,10 @@ export default function StarRating({ rating = 0 }) {
             key={index}
             className={`text-2xl ${
               rating >= starValue
-                ? "text-yellow-400"
+                ? "text-warning"
                 : rating >= starValue - 0.5
-                ? "text-yellow-300"
-                : "text-gray-300"
+                ? "text-warning/80"
+                : "text-muted-foreground/40"
             }`}
           >
             ★
@@ -22,7 +22,7 @@ export default function StarRating({ rating = 0 }) {
         );
       })}
 
-      <span className="ml-2 text-gray-600">({rating})</span>
+      <span className="ml-2 text-muted-foreground">({rating})</span>
     </div>
   );
 }

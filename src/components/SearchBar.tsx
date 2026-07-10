@@ -2,7 +2,7 @@ import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
 import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import useDebounce from "../Hooks/useDebounce";
+import useDebounce from "../lib/useDebounce";
 
 function SearchBar() {
   const [search, setSearch] = useState("");
@@ -46,7 +46,7 @@ function SearchBar() {
         />
 
         <Search
-          className="ml-2 mr-4 cursor-pointer text-blue-600"
+          className="ml-2 mr-4 cursor-pointer text-brand"
           size={18}
           onClick={handleSearch}
         />

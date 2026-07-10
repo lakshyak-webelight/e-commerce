@@ -90,7 +90,7 @@ function Products() {
             <Button
               onClick={handleSeeMore}
               disabled={loading}
-              className="cursor-pointer rounded-lg bg-blue-600 px-6 py-4 text-lg font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+              className="cursor-pointer rounded-lg bg-brand px-6 py-4 text-lg font-medium text-brand-foreground hover:bg-brand/90 disabled:opacity-50"
             >
               {loading && products.length > 0
                 ? "Loading..."
