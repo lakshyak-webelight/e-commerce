@@ -3,7 +3,7 @@ import ProductCard from "../components/ProductCard";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useCart } from "../Hooks/CartContext";
 import { searchProducts } from "../api/productApi";
-import type { Product } from "../Types/product.type";
+import type { Product } from "../Types/types";
 import ProductCardSkeleton from "../components/skeleton/ProductCardSkeleton";
 
 function SearchProductPage() {
@@ -79,6 +79,7 @@ function SearchProductPage() {
           {productList.map((product) => (
             <ProductCard
               key={product.id}
+              productId={product.id}
               title={product.title}
               price={product.price}
               rating={product.rating}

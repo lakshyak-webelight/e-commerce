@@ -16,6 +16,8 @@ function SearchBar() {
 
     if (query) {
       navigate(`/search?query=${encodeURIComponent(query)}`);
+    } else {
+      navigate("/products");
     }
   }, [debouncedSearch, navigate]);
 

@@ -2,12 +2,9 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { getCategories } from "@/src/api/productApi";
+import type { Category } from "@/src/Types/types";
 
- export type Category = {
-  slug: string;
-  name: string;
-  url: string;
-};
+
 
 type CategoryBarProps = {
   categories: Category[];

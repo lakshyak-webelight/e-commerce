@@ -3,7 +3,7 @@ import ProductCard from "../ProductCard";
 import { getProducts } from "@/src/api/productApi";
 import { Button } from "@/components/ui/button";
 import { ArrowBigDown } from "lucide-react";
-import type { Product } from "@/src/Types/product.type";
+import type { Product } from "@/src/Types/types";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/src/Hooks/CartContext";
 

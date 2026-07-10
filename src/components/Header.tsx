@@ -75,7 +75,7 @@ function Header() {
               className="group relative rounded-full p-3 transition hover:bg-brand hover:text-brand-foreground"
             >
               <ShoppingCart size={22} />
-              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-xs text-destructive-foreground">
+              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-xs text-muted ">
                 {totalItems}
               </span>
             </Link>

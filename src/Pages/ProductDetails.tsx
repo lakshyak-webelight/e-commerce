@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { DotIcon, ShoppingCartIcon } from "lucide-react";
+import { ShoppingCartIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
@@ -15,14 +15,15 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import type { Product } from "../Types/types";
 
 function ProductDetails() {
   const { id } = useParams();
   const { addToCart, addToWishlist } = useCart();
   const navigate = useNavigate();
 
-  const [product, setProduct] = useState(null);
-  const [relatedProducts, setRelatedProducts] = useState([]);
+  const [product, setProduct] = useState<Product | null>(null);
+  const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
 
   useEffect(() => {
     const getProductDetail = async () => {
@@ -32,7 +33,7 @@ function ProductDetails() {
         const relatedRes = await getRelatedProducts(res.category);
 
         setRelatedProducts(
-          relatedRes.products.filter((item) => item.id !== res.id),
+          relatedRes.products.filter((item: Product) => item.id !== res.id),
         );
       } catch (error) {
         console.log(error);
@@ -108,7 +109,7 @@ function ProductDetails() {
 
           <Button
             className="mt-5 w-fit p-5 hover:bg-brand hover:text-brand-foreground"
-            onClick={() => addToCart(product)}
+            onClick={() => product && addToCart(product)}
           >
             Add to cart
             <ShoppingCartIcon className="size-5 ml-2" />
@@ -118,7 +119,7 @@ function ProductDetails() {
 
       <div className="mt-12 w-[80vw] mx-auto">
         <h2 className="text-xl sm:text-2xl font-bold mb-5">Product Reviews</h2>
-        <Reviews reviews={product?.reviews} />
+        <Reviews reviews={product?.reviews ?? []} />
       </div>
 
       <div className="grid place-items-center w-full">

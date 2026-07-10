@@ -28,9 +28,9 @@ export const getCategories = async () => {
   return response.data;
 };
 
-export const getProductsByCategory = async (category: string) => {
+export const getProductsByCategory = async (category: string, limit?: number, skip?: number) => {
   const response = await axiosInstance.get(
-    API_ROUTES.PRODUCTS.BY_CATEGORY(category)
+    API_ROUTES.PRODUCTS.BY_CATEGORY(category, limit, skip)
   );
   return response.data;
 };
@@ -40,5 +40,11 @@ export const searchProducts = async (query: string) => {
   const response = await axiosInstance.get(
     API_ROUTES.PRODUCTS.SEARCH(query)
   );
+  return response.data;
+};
+
+
+export const getProductsByFilter = async (by: string, order: string) => {
+  const response = await axiosInstance.get(API_ROUTES.PRODUCTS.FILTER(by, order));
   return response.data;
 };
