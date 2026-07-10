@@ -92,7 +92,7 @@ export default function ProductCard({
 
       <CardFooter className="border-0 p-4 pt-0">
         <Button
-          className="w-full gap-2 border-brand bg-background text-brand outline-brand outline "
+          className="w-full gap-2 border-brand bg-background text-brand hover:bg-background cursor-pointer outline "
           onClick={(e) => {
             e.stopPropagation();
             onAddToCart?.(e);

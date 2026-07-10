@@ -98,6 +98,8 @@ export const CartProvider = ({
     const alreadyInCart = cartItems.some((item) => item.id === product.id);
     if (!alreadyInCart) {
       toast.success("Item added to cart");
+    }else{
+      toast.info("Item is already in cart");
     }
   };
 
