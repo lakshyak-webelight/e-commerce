@@ -1,31 +1,47 @@
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
 import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import useDebounce from "../Hooks/useDebounce";
 
 function SearchBar() {
-  const [search, setSearch] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+
+  const queryParam = searchParams.get("query") || "";
+  const [search, setSearch] = useState(location.pathname === "/search" ? queryParam : "");
 
   const debouncedSearch = useDebounce(search, 500);
 
+  useEffect(() => {
+    if (location.pathname === "/search") {
+      setSearch(queryParam);
+    } else {
+      setSearch("");
+    }
+  }, [location.pathname, queryParam]);
 
   useEffect(() => {
     const query = debouncedSearch.trim();
 
     if (query) {
-      navigate(`/search?query=${encodeURIComponent(query)}`);
+      if (queryParam !== query || location.pathname !== "/search") {
+        navigate(`/search?query=${encodeURIComponent(query)}`);
+      }
+    } else if (location.pathname === "/search") {
+      navigate("/products");
     }
-  }, [debouncedSearch, navigate]);
-
+  }, [debouncedSearch, navigate, location.pathname, queryParam]);
 
   const handleSearch = () => {
     const query = search.trim();
 
     if (query) {
-      navigate(`/search?query=${encodeURIComponent(query)}`);
-    } else {
+      if (queryParam !== query || location.pathname !== "/search") {
+        navigate(`/search?query=${encodeURIComponent(query)}`);
+      }
+    } else if (location.pathname === "/search") {
       navigate("/products");
     }
   };
@@ -46,7 +62,7 @@ function SearchBar() {
         />
 
         <Search
-          className="ml-2 mr-4 cursor-pointer text-blue-600"
+          className="ml-2 mr-4 cursor-pointer text-brand"
           size={18}
           onClick={handleSearch}
         />

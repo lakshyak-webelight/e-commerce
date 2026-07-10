@@ -1,8 +1,8 @@
-import { type MouseEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardTitle } from "@/components/ui/card";
-import { Heart, ShoppingCart, Star } from "lucide-react";
-import { useCart } from "../Hooks/CartContext";
+import { type MouseEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter, CardTitle } from '@/components/ui/card';
+import { Heart, ShoppingCart, Star } from 'lucide-react';
+import { useCart } from '../Hooks/CartContext';
 
 type ProductCardProps = {
   title: string;
@@ -30,7 +30,7 @@ export default function ProductCard({
 
   return (
     <Card
-      className="group mx-auto w-full max-w-sm overflow-hidden pt-0 cursor-pointer"
+      className="group mx-auto w-full max-w-sm bg-gray-50 overflow-hidden cursor-pointer flex h-full flex-col"
       onClick={onClick}
     >
       <div className="relative overflow-hidden">
@@ -46,7 +46,7 @@ export default function ProductCard({
         <Button
           size="icon"
           variant="ghost"
-          className="absolute top-3 left-3 rounded-full bg-white/80 shadow-md backdrop-blur-sm hover:bg-white cursor-grab "
+          className="absolute top-3 right-3 rounded-full bg-background/80 shadow-md backdrop-blur-sm hover:bg-background cursor-grab "
           onClick={(e) => {
             e.stopPropagation();
             if (isWishlisted) {
@@ -58,35 +58,50 @@ export default function ProductCard({
         >
           <Heart
             className={`h-5 w-5 transition-colors ${
-              isWishlisted ? "fill-red-500 text-red-500" : "text-gray-500"
+              isWishlisted
+                ? 'fill-destructive text-destructive'
+                : 'text-muted-foreground'
             }`}
           />
         </Button>
 
-        <Button
+        {/* <Button
           size="icon"
           variant="ghost"
-          className="absolute top-3 right-3 rounded-full bg-white shadow-md backdrop-blur-sm hover:bg-blue-500 cursor-grabbing "
+          className="absolute top-3 right-3 rounded-full bg-background shadow-md backdrop-blur-sm hover:bg-brand cursor-grabbing "
           onClick={(e) => {
             e.stopPropagation();
             onAddToCart?.(e);
           }}
         >
           <ShoppingCart />
-        </Button>
+        </Button> */}
       </div>
 
-      <CardContent className="space-y-3 p-4">
+      <CardContent className="flex-1 space-y-3 p-4">
         <CardTitle className="text-lg font-semibold">{title}</CardTitle>
         <div className="flex items-center justify-between">
           <span className="text-xl font-bold">${price.toFixed(2)}</span>
 
           <div className="flex items-center gap-1 text-sm text-muted-foreground">
-            <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+            <Star className="h-4 w-4 fill-warning text-warning" />
             <span>{rating}</span>
           </div>
         </div>
       </CardContent>
+
+      <CardFooter className="border-0 p-4 pt-0">
+        <Button
+          className="w-full gap-2 border-brand bg-background text-brand hover:bg-background cursor-pointer outline "
+          onClick={(e) => {
+            e.stopPropagation();
+            onAddToCart?.(e);
+          }}
+        >
+          <ShoppingCart className="h-4 w-4 " />
+          Add to Cart
+        </Button>
+      </CardFooter>
     </Card>
   );
 }

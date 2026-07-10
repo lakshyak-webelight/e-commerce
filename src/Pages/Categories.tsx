@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import { getProductsByCategory } from "../api/productApi";
 import { useCart } from "../Hooks/CartContext";
-import type { Product } from "../Types/product.type";
+import type { Product } from "../Types/types";
 import { Loader2 } from "lucide-react";
 
 function Categories() {

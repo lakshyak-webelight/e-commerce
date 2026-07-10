@@ -31,8 +31,8 @@ function Wishlist() {
               <div className="flex min-h-[60vh] items-center justify-center">
                 <Card className="w-full max-w-md border-dashed">
                   <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-                    <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-red-100">
-                      <Heart className="h-10 w-10 text-red-500" />
+                    <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-destructive/10">
+                      <Heart className="h-10 w-10 text-destructive" />
                     </div>
 
                     <h2 className="text-2xl font-bold">
@@ -59,7 +59,7 @@ function Wishlist() {
                         <img
                           src={item.images[0]}
                           alt={item.title}
-                          className="h-24 w-24 rounded-lg object-contain bg-white p-2"
+                          className="h-24 w-24 rounded-lg object-contain bg-muted p-2"
                         />
                       ) : (
                         <div className="h-24 w-24 rounded-lg bg-muted flex items-center justify-center">
@@ -82,7 +82,7 @@ function Wishlist() {
                       <Button
                         size="icon"
                         variant="ghost"
-                        className="text-green-600 hover:text-green-600 cursor-pointer "
+                        className="text-success hover:text-success cursor-pointer "
                         onClick={() => {addToCart(item); removeFromWishlist(item.id); toast.success("Added to cart")}}
                       >
                         <ShoppingCart className="h-5 w-5" />

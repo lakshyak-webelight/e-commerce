@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import CategoryBar, { type Category } from "./CategoryBar";
+import CategoryBar from "./CategoryBar";
 import image1 from "../../assets/image1.png";
 import image2 from "../../assets/image2.png";
 import image3 from "../../assets/image3.png";
+import type { Category } from "@/src/Types/types";
 
 type HeroSectionProps = {
   categories: Category[];

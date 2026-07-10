@@ -1,35 +1,39 @@
 import { Button } from "@/components/ui/button";
 import { ShoppingCartIcon } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import StarRating from "../components/StarRating";
 import { getProductDetails, getRelatedProducts } from "../api/productApi";
 import { useCart } from "../Hooks/CartContext";
 import Reviews from "../components/ProductDetail/Review";
-
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import type { Product } from "../Types/types";
 
 function ProductDetails() {
   const { id } = useParams();
-  const {addToCart, addToWishlist} = useCart();
+  const { addToCart, addToWishlist } = useCart();
   const navigate = useNavigate();
 
-  const [product, setProduct] = useState(null);
-  const [relatedProducts, setRelatedProducts] = useState([]);
+  const [product, setProduct] = useState<Product | null>(null);
+  const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
 
   useEffect(() => {
     const getProductDetail = async () => {
       try {
         const res = await getProductDetails(Number(id));
-        console.log(res);
-
         setProduct(res);
-        // console.log(res);
-
         const relatedRes = await getRelatedProducts(res.category);
 
         setRelatedProducts(
-          relatedRes.products.filter((item) => item.id !== res.id)
+          relatedRes.products.filter((item: Product) => item.id !== res.id),
         );
       } catch (error) {
         console.log(error);
@@ -41,6 +45,33 @@ function ProductDetails() {
 
   return (
     <div className="px-4 sm:px-6 lg:px-10">
+
+      <div className="flex items-center  gap-5 text-sm">
+        <Breadcrumb className="md:pt-5 md:pl-15">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink>
+                <Link to="/">Home</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+
+            <BreadcrumbSeparator />
+
+            <BreadcrumbItem>
+              <BreadcrumbLink>
+                <Link to="/products">Products</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+
+            <BreadcrumbSeparator />
+
+            <BreadcrumbItem>
+              <BreadcrumbPage>{product?.title}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+
       <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
         <div className="flex justify-center items-center">
           <img
@@ -50,11 +81,9 @@ function ProductDetails() {
           />
         </div>
         <div className="flex flex-col justify-center">
-          <h1 className="text-2xl sm:text-3xl font-bold">
-            {product?.title}
-          </h1>
+          <h1 className="text-2xl sm:text-3xl font-bold">{product?.title}</h1>
 
-          <p className="mt-3 text-gray-600 max-w-lg text-sm sm:text-base">
+          <p className="mt-3 text-muted-foreground max-w-lg text-sm sm:text-base">
             {product?.description}
           </p>
 
@@ -66,8 +95,8 @@ function ProductDetails() {
             <span
               className={`px-3 py-1 rounded-full text-sm font-medium ${
                 product?.availabilityStatus === "In Stock"
-                  ? "bg-green-100 text-green-700"
-                  : "bg-red-100 text-red-700"
+                  ? "bg-success/10 text-success"
+                  : "bg-destructive/10 text-destructive"
               }`}
             >
               {product?.availabilityStatus}
@@ -79,8 +108,8 @@ function ProductDetails() {
           </div>
 
           <Button
-            className="mt-5 w-fit p-5 hover:bg-blue-600 hover:text-white"
-            onClick={() => addToCart(product)}
+            className="mt-5 w-fit p-5 hover:bg-brand hover:text-brand-foreground"
+            onClick={() => product && addToCart(product)}
           >
             Add to cart
             <ShoppingCartIcon className="size-5 ml-2" />
@@ -89,10 +118,8 @@ function ProductDetails() {
       </div>
 
       <div className="mt-12 w-[80vw] mx-auto">
-        <h2 className="text-xl sm:text-2xl font-bold mb-5">
-          Product Reviews
-        </h2>
-        <Reviews reviews={product?.reviews} />
+        <h2 className="text-xl sm:text-2xl font-bold mb-5">Product Reviews</h2>
+        <Reviews reviews={product?.reviews ?? []} />
       </div>
 
       <div className="grid place-items-center w-full">
@@ -112,13 +139,13 @@ function ProductDetails() {
                 rating={item.rating}
                 onClick={() => navigate(`/products/${item.id}`)}
                 onAddToCart={(e) => {
-                    e.stopPropagation();
-                    addToCart(item);
-                  }}
-                 onWishlist={(e) => {
-                    e.stopPropagation();
-                    addToWishlist(item);
-                  }}
+                  e.stopPropagation();
+                  addToCart(item);
+                }}
+                onWishlist={(e) => {
+                  e.stopPropagation();
+                  addToWishlist(item);
+                }}
               />
             ))}
           </div>

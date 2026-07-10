@@ -90,7 +90,7 @@ export default function Cart() {
                       <img
                         src={item.images[0]}
                         alt={item.title}
-                        className="h-24 w-24 rounded-lg object-contain bg-white p-2"
+                        className="h-24 w-24 rounded-lg object-contain bg-muted p-2"
                       />
                     ) : (
                       <div className="h-24 w-24 rounded-lg bg-muted flex items-center justify-center">
@@ -144,7 +144,7 @@ export default function Cart() {
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Shipping</span>
 
-                <span className="text-green-500">Free</span>
+                <span className="text-success">Free</span>
               </div>
 
               <Separator />

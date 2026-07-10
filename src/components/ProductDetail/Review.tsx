@@ -9,8 +9,9 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Star } from "lucide-react";
+import type { Review } from "@/src/Types/types";
 
-const Reviews = ({ reviews }) => {
+const Reviews = ({ reviews }: { reviews: Review[] }) => {
   return (
     <Carousel
       opts={{
@@ -19,26 +20,13 @@ const Reviews = ({ reviews }) => {
       className="w-full"
     >
       <CarouselContent className="-ml-4">
-        {reviews?.map((review, index) => (
+        {reviews?.map((review: Review, index: number) => (
           <CarouselItem
             key={index}
             className="pl-4 basis-full md:basis-1/2 lg:basis-1/3"
           >
             <Card
-              className="
-                h-full min-h-[230px]
-                rounded-2xl
-                border
-                border-border/60
-                bg-gradient-to-br
-                from-background
-                to-muted/30
-                shadow-sm
-                transition-all
-                duration-300
-                hover:-translate-y-1
-                hover:shadow-lg
-              "
+              className="h-full min-h-[230px] rounded-2xl border border-border/60 bg-gradient-to-br from-background to-muted/30 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               <CardContent className="p-6">
                 <div className="flex items-center gap-4">
@@ -46,7 +34,7 @@ const Reviews = ({ reviews }) => {
                     <AvatarFallback className="bg-primary/10 text-primary font-semibold">
                       {review.reviewerName
                         ?.split(" ")
-                        .map((name) => name[0])
+                        .map((name: string) => name[0])
                         .join("")
                         .toUpperCase()}
                     </AvatarFallback>
@@ -67,15 +55,15 @@ const Reviews = ({ reviews }) => {
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center gap-2">
-                  <div className="flex gap-0.5 rounded-full bg-yellow-50 px-3 py-1">
+                  <div className="mt-5 flex items-center gap-2">
+                  <div className="flex gap-0.5 rounded-full bg-warning/10 px-3 py-1">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
                         className={`h-4 w-4 ${
                           i < review.rating
-                            ? "fill-yellow-400 text-yellow-400"
-                            : "text-gray-300"
+                            ? "fill-warning text-warning"
+                            : "text-muted-foreground/40"
                         }`}
                       />
                     ))}

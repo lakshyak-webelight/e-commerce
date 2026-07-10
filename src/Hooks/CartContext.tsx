@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { toast } from "sonner";
-import type { Product } from "../Types/product.type";
+import type { Product } from "../Types/types";
 
 
 export interface CartItem extends Product {
@@ -98,6 +98,8 @@ export const CartProvider = ({
     const alreadyInCart = cartItems.some((item) => item.id === product.id);
     if (!alreadyInCart) {
       toast.success("Item added to cart");
+    }else{
+      toast.info("Item is already in cart");
     }
   };
 
@@ -126,6 +128,16 @@ export const CartProvider = ({
         },
       ];
     });
+
+    const alreadyInWishlist = wishlistItems.some(
+    (item) => item.id === product.id
+  );
+
+  if (!alreadyInWishlist) {
+    toast.success("Item added to wishlist ❤️");
+  } else {
+    toast.info("Item is already in wishlist");
+  }
 
   };  
 
